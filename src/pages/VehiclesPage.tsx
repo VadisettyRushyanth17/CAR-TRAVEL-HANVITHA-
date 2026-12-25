@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router-dom';
-import { FLEET_CATEGORIES } from '../data/pricing';
+import { FLEET_CATEGORIES, SEDAN_MODELS } from '../data/pricing';
 import { FleetVehicleCard } from '../components/FleetVehicleCard';
 import { LocalPackagesGrid, OneWayPricingTable } from '../components/PricingTables';
 import { SEOHead } from '../components/SEOHead';
-import { DualCallButtons } from '../components/WhatsAppAction';
+import { DualCallButtons, WhatsAppButton } from '../components/WhatsAppAction';
+import { buildVehicleWhatsAppMessage } from '../utils/whatsapp';
 
 export function VehiclesPage() {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ export function VehiclesPage() {
     <>
       <SEOHead
         title="Vehicles & Pricing | Hanvitha Car Travels Vijayawada"
-        description="Compare Sedan, Ertiga, Innova, and Innova Crysta rentals from Hanvitha Car Travels Vijayawada with exact one-way and local rental fares."
+        description="Compare Sedan (Swift Dzire, Hyundai Aura, Toyota Etios), Ertiga, Innova, and Innova Crysta rentals from Hanvitha Car Travels Vijayawada with exact one-way and local rental fares."
         path="/vehicles"
       />
 
@@ -23,8 +24,9 @@ export function VehiclesPage() {
             Our Vehicles &amp; Pricing
           </h1>
           <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-blue-100">
-            Sedan, Ertiga, Innova, and Innova Crysta available for local travel, one-way outstation
-            drops, airport transfers, round trips, and marriage or function bookings from Vijayawada.
+            Sedan (Swift Dzire, Hyundai Aura, Toyota Etios), Ertiga, Innova, and Innova Crysta
+            available for local travel, one-way outstation drops, airport transfers, round trips,
+            and marriage or function bookings from Vijayawada.
           </p>
         </div>
       </section>
@@ -42,6 +44,46 @@ export function VehiclesPage() {
                 }}
               />
             ))}
+          </div>
+
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-xl font-bold text-[#073B80]">Sedan Models Available</h2>
+                <p className="text-sm text-[#64748B]">
+                  Swift Dzire, Hyundai Aura, and Toyota Etios Sedan are all offered under the Sedan tariff.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {SEDAN_MODELS.map((model) => (
+                <div
+                  key={model.name}
+                  className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F5F8FC] flex flex-col"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#E8EFF7]">
+                    <img
+                      src={model.image}
+                      alt={model.imageAlt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 p-3.5">
+                    <div>
+                      <div className="text-sm font-bold text-[#073B80]">{model.name}</div>
+                      <div className="text-[11px] text-[#64748B]">Sedan Category</div>
+                    </div>
+                    <WhatsAppButton
+                      message={buildVehicleWhatsAppMessage(`Sedan (${model.name})`)}
+                      label="Enquire"
+                      variant="compact"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div id="vehicles-one-way" className="space-y-4 scroll-mt-24">

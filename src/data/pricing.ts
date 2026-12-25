@@ -1,9 +1,16 @@
 import sedanImg from '../assets/images/hanvitha_sedan_1798216403342.jpg';
+import auraImg from '../assets/images/hanvitha_aura_1798218606815.jpg';
+import toyotaSedanImg from '../assets/images/hanvitha_toyota_sedan_1798218605647.jpg';
 import ertigaImg from '../assets/images/hanvitha_ertiga_1798216401615.jpg';
 import innovaImg from '../assets/images/hanvitha_innova_1798216403239.jpg';
 import crystaImg from '../assets/images/hanvitha_crysta_1798216404644.jpg';
 import weddingImg from '../assets/images/hanvitha_wedding_car_1798216401493.jpg';
 import airportImg from '../assets/images/hanvitha_airport_drop_1798216405642.jpg';
+import pkgLocalImg from '../assets/images/pkg_local_rentals_1798218828068.jpg';
+import pkgOneWayImg from '../assets/images/pkg_one_way_1798218829262.jpg';
+import pkgRoundTripImg from '../assets/images/pkg_round_trips_1798218828664.jpg';
+import pkgAirportImg from '../assets/images/pkg_airport_transfers_1798218829242.jpg';
+import pkgMarriageImg from '../assets/images/pkg_marriage_functions_1798218830130.jpg';
 
 /**
  * SINGLE SOURCE OF TRUTH for Hanvitha Car Travels pricing, vehicles, and service imagery.
@@ -27,6 +34,13 @@ export const FLEET_COLUMN_LABELS: Record<FleetKey, string> = {
   crysta: 'Crysta',
 };
 
+export interface FleetModelOption {
+  name: string;
+  shortLabel?: string;
+  image: string;
+  imageAlt: string;
+}
+
 export interface FleetCategory {
   key: FleetKey;
   name: string;
@@ -36,14 +50,41 @@ export interface FleetCategory {
   capacityLabel: string;
   description: string;
   availablePackages: string[];
+  models?: FleetModelOption[];
 }
 
 export const SERVICE_MEDIA = {
   hero: '/images/hero-highway.jpg',
+  localCard: pkgLocalImg,
+  oneWayCard: pkgOneWayImg,
+  roundTripCard: pkgRoundTripImg,
+  airportCard: pkgAirportImg,
+  marriageCard: pkgMarriageImg,
   wedding: weddingImg,
   airport: airportImg,
   aboutInterior: '/images/about-interior.jpg',
 };
+
+export const SEDAN_MODELS: FleetModelOption[] = [
+  {
+    name: 'Swift Dzire',
+    shortLabel: 'Dzire',
+    image: sedanImg,
+    imageAlt: 'White Maruti Swift Dzire sedan available with Hanvitha Car Travels Vijayawada',
+  },
+  {
+    name: 'Hyundai Aura',
+    shortLabel: 'Aura',
+    image: auraImg,
+    imageAlt: 'Pearl white Hyundai Aura sedan available with Hanvitha Car Travels Vijayawada',
+  },
+  {
+    name: 'Toyota Etios Sedan',
+    shortLabel: 'Toyota',
+    image: toyotaSedanImg,
+    imageAlt: 'Silver-white Toyota Etios sedan available with Hanvitha Car Travels Vijayawada',
+  },
+];
 
 export const FLEET_CATEGORIES: FleetCategory[] = [
   {
@@ -51,10 +92,10 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     name: 'Sedan',
     shortName: 'Sedan',
     image: sedanImg,
-    imageAlt: 'White Sedan car available for local rentals, airport drops, and outstation travel from Vijayawada',
-    capacityLabel: 'Comfortable for small families (confirm seating on call)',
+    imageAlt: 'White Swift Dzire Sedan car available for local rentals, airport drops, and outstation travel from Vijayawada',
+    capacityLabel: 'Swift Dzire · Hyundai Aura · Toyota Etios Sedan',
     description:
-      'Economical, comfortable choice for city travel, railway or airport drop, business visits, and highway one-way trips.',
+      'Choose from Swift Dzire, Hyundai Aura, or Toyota Etios Sedan—economical and comfortable for city travel, airport drops, and highway one-way trips.',
     availablePackages: [
       'Local Rentals (4 Hr / 8 Hr)',
       'Outstation One-Way',
@@ -62,6 +103,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
       'Airport Transfers',
       'Marriage & Functions',
     ],
+    models: SEDAN_MODELS,
   },
   {
     key: 'ertiga',

@@ -9,7 +9,7 @@ import {
   Route,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { FLEET_CATEGORIES, SERVICE_MEDIA } from '../data/pricing';
+import { FLEET_CATEGORIES, SEDAN_MODELS, SERVICE_MEDIA } from '../data/pricing';
 import { SEOHead } from '../components/SEOHead';
 import { FleetVehicleCard } from '../components/FleetVehicleCard';
 import {
@@ -26,7 +26,7 @@ import {
   DualWhatsAppButtons,
   WhatsAppButton,
 } from '../components/WhatsAppAction';
-import { buildGeneralWhatsAppMessage } from '../utils/whatsapp';
+import { buildGeneralWhatsAppMessage, buildVehicleWhatsAppMessage } from '../utils/whatsapp';
 
 export function HomePage() {
   const scrollTo = (id: string) => {
@@ -53,7 +53,10 @@ export function HomePage() {
         'Explore Vijayawada and nearby places with flexible 4-hour and 8-hour rental packages.',
       highlights: ['4 Hours / 40 KM', '8 Hours / 80 KM'],
       cta: 'View Local Prices',
-      accent: 'text-[#0755A4] bg-[#0755A4]/10',
+      accent: 'text-[#0755A4] bg-white/90 border border-[#0755A4]/20',
+      bgImage: SERVICE_MEDIA.localCard,
+      bgAlt: 'Vijayawada Kanaka Durga Temple and Krishna River view',
+      btnClass: 'bg-[#0755A4] text-white hover:bg-[#073B80]',
     },
     {
       id: 'one-way',
@@ -66,7 +69,10 @@ export function HomePage() {
         'Guntur · Eluru · Rajahmundry · Vizag · Tirupati · Hyderabad · Chennai & more',
       ],
       cta: 'View One-Way Fares',
-      accent: 'text-[#073B80] bg-[#073B80]/10',
+      accent: 'text-[#073B80] bg-white/90 border border-[#073B80]/20',
+      bgImage: SERVICE_MEDIA.oneWayCard,
+      bgAlt: 'Highway travel route from Vijayawada',
+      btnClass: 'bg-[#073B80] text-white hover:bg-[#052c61]',
     },
     {
       id: 'round-trips',
@@ -80,7 +86,10 @@ export function HomePage() {
         'Round-trip fares are negotiable. Contact us for a customized quotation.',
       ],
       cta: 'Get Round-Trip Quote',
-      accent: 'text-[#1476C8] bg-[#1476C8]/10',
+      accent: 'text-[#1476C8] bg-white/90 border border-[#1476C8]/25',
+      bgImage: SERVICE_MEDIA.roundTripCard,
+      bgAlt: 'Scenic winding hill road for family round trips',
+      btnClass: 'bg-[#1476C8] text-white hover:bg-[#0755A4]',
     },
     {
       id: 'airport-transfers',
@@ -94,7 +103,10 @@ export function HomePage() {
         'Gannavaram Airport to Guntur',
       ],
       cta: 'View Airport Prices',
-      accent: 'text-[#D62828] bg-[#D62828]/10',
+      accent: 'text-white bg-[#D62828]',
+      bgImage: SERVICE_MEDIA.airportCard,
+      bgAlt: 'Car arriving at Gannavaram airport terminal under a clear blue sky with airplane taking off',
+      btnClass: 'bg-[#D62828] text-white hover:bg-[#b51f1f]',
     },
     {
       id: 'marriage-functions',
@@ -108,7 +120,10 @@ export function HomePage() {
         'Special occasion packages are negotiable. Contact us to discuss your requirements and pricing.',
       ],
       cta: 'Enquire for Functions',
-      accent: 'text-[#168B43] bg-[#168B43]/10',
+      accent: 'text-white bg-[#168B43]',
+      bgImage: SERVICE_MEDIA.marriageCard,
+      bgAlt: 'White wedding car decorated with jasmine and rose garlands at a warmly lit mandapam entrance',
+      btnClass: 'bg-[#168B43] text-white hover:bg-[#127337]',
     },
   ];
 
@@ -200,39 +215,67 @@ export function HomePage() {
               return (
                 <article
                   key={svc.id}
-                  className={`surface-card flex flex-col p-6 ${
-                    idx === 1 ? 'md:col-span-1 lg:col-span-2 bg-white' : ''
+                  className={`group relative flex min-h-[290px] flex-col overflow-hidden rounded-2xl bg-[#073B80] shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                    idx === 1 ? 'md:col-span-1 lg:col-span-2' : ''
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${svc.accent}`}>
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-[var(--font-heading)] text-sm font-bold text-[#CBD5E1] tabular-nums">
-                      {svc.number}
-                    </span>
-                  </div>
+                  {/* Full-brightness, ultra-sharp unique photograph matching the card title */}
+                  <img
+                    src={svc.bgImage}
+                    alt={svc.bgAlt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[1.03] contrast-[1.04] saturate-[1.08] transition duration-500 group-hover:scale-105"
+                  />
+                  {/* Balanced gradient scrim: bright vibrant top showing image clearly, deep readable bottom for text */}
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(6,24,52,0.18) 0%, rgba(6,24,52,0.58) 46%, rgba(6,24,52,0.92) 100%)',
+                    }}
+                  />
 
-                  <h3 className="mt-4 text-[19px] font-bold text-[#073B80]">{svc.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">{svc.description}</p>
+                  <div className="relative z-10 flex flex-1 flex-col p-6">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-xl shadow-md backdrop-blur-xs ${
+                          idx < 3 ? 'bg-white/95 text-[#073B80]' : svc.accent
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="font-[var(--font-heading)] text-sm font-bold text-white/85 drop-shadow-sm tabular-nums">
+                        {svc.number}
+                      </span>
+                    </div>
 
-                  <ul className="mt-3.5 space-y-1.5 text-xs font-medium text-[#172B4D]">
-                    {svc.highlights.map((item) => (
-                      <li key={item} className="leading-relaxed">
-                        · {item}
-                      </li>
-                    ))}
-                  </ul>
+                    <div className="mt-auto pt-14">
+                      <h3 className="text-[21px] font-bold leading-snug text-white drop-shadow-sm">
+                        {svc.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-blue-50/95">
+                        {svc.description}
+                      </p>
 
-                  <div className="mt-auto pt-5">
-                    <button
-                      type="button"
-                      onClick={() => scrollTo(svc.id)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#0755A4] hover:text-[#D62828] transition cursor-pointer"
-                    >
-                      <span>{svc.cta}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
+                      <ul className="mt-3 space-y-1 text-xs font-medium text-white/95">
+                        {svc.highlights.map((item) => (
+                          <li key={item} className="leading-relaxed">
+                            · {item}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="pt-5">
+                        <button
+                          type="button"
+                          onClick={() => scrollTo(svc.id)}
+                          className={`inline-flex min-h-[42px] items-center justify-center rounded-[10px] px-5 py-2.5 text-sm font-semibold shadow-md transition active:scale-[0.98] cursor-pointer whitespace-nowrap ${svc.btnClass}`}
+                        >
+                          {svc.cta}
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </article>
               );
@@ -272,6 +315,53 @@ export function HomePage() {
                 onViewPricing={() => scrollTo('pricing')}
               />
             ))}
+          </div>
+
+          {/* Dedicated showcase of the 3 Sedan models */}
+          <div className="mt-10 rounded-2xl border border-[#E2E8F0] bg-[#F5F8FC] p-5 sm:p-6">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-[#073B80]">
+                  Three Sedan Models Available
+                </h3>
+                <p className="text-xs sm:text-sm text-[#64748B]">
+                  All three models — Swift Dzire, Hyundai Aura, and Toyota Etios Sedan — are available under the Sedan fare category.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-[#0755A4]">
+                Same Sedan tariff applies
+              </span>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {SEDAN_MODELS.map((model) => (
+                <div
+                  key={model.name}
+                  className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white flex flex-col"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#E8EFF7]">
+                    <img
+                      src={model.image}
+                      alt={model.imageAlt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition duration-300 hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 p-3.5">
+                    <div>
+                      <div className="text-sm font-bold text-[#073B80]">{model.name}</div>
+                      <div className="text-[11px] text-[#64748B]">Sedan Category</div>
+                    </div>
+                    <WhatsAppButton
+                      message={buildVehicleWhatsAppMessage(`Sedan (${model.name})`)}
+                      label="Enquire"
+                      variant="compact"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
