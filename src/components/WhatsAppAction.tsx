@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy, MessageCircle, Phone, X } from 'lucide-react';
 import { siteConfig, type BusinessContact } from '../config/siteConfig';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
@@ -34,11 +35,16 @@ export function WhatsAppButton({
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   const baseStyles: Record<NonNullable<WhatsAppButtonProps['variant']>, string> = {
@@ -91,18 +97,19 @@ export function WhatsAppButton({
         {!iconOnly && <span>{label}</span>}
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#073B80]/60 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="wa-picker-title"
-          onClick={() => setOpen(false)}
-        >
+      {open &&
+        createPortal(
           <div
-            className="w-full max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-2xl animate-fade-in-up text-left"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#073B80]/60 p-4 backdrop-blur-[2px]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wa-picker-title"
+            onClick={() => setOpen(false)}
           >
+            <div
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-2xl animate-fade-in-up text-left"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
               <div>
                 <h3 id="wa-picker-title" className="text-lg font-bold text-[#073B80]">
@@ -176,9 +183,10 @@ export function WhatsAppButton({
                 {message}
               </pre>
             </div>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }
