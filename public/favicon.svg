@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#073B80" stroke-width="2" stroke-opacity="0.14"/>
+  <!-- Top golden-red arc -->
+  <path d="M9 28C16 14 48 14 55 28" stroke="#F28C28" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M36 16.5C45 17.5 51.5 22 55 28" stroke="#D62828" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Car silhouette -->
+  <path d="M19 32L24 25C25 23.6 26.8 23 29 23H38C40.2 23 42 23.8 43 25.2L47.5 32" stroke="#073B80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 33.5C23 29.5 41 29.5 49 33.5" stroke="#168B43" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="34.5" r="2.6" fill="#073B80"/>
+  <circle cx="42" cy="34.5" r="2.6" fill="#073B80"/>
+  <!-- Bold H mark -->
+  <text x="32" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="14" fill="#073B80">H</text>
+  <!-- Bottom red sweep -->
+  <path d="M11 52.5C20 58 44 58 53 52.5" stroke="#D62828" stroke-width="3" stroke-linecap="round"/>
+</svg>
