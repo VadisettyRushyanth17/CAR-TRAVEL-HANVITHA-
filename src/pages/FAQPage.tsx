@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { FAQS } from '../data/faqs';
@@ -6,26 +7,16 @@ import { FAQAccordion } from '../components/FAQAccordion';
 import { SEOHead } from '../components/SEOHead';
 import { DualWhatsAppButtons } from '../components/WhatsAppAction';
 import { buildGeneralWhatsAppMessage } from '../utils/whatsapp';
+import { buildFAQGraph } from '../utils/seoSchema';
 
 export function FAQPage() {
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  };
+  const faqSchema = useMemo(() => buildFAQGraph(), []);
 
   return (
     <>
       <SEOHead
-        title={`Frequently Asked Questions | ${siteConfig.brandName}`}
-        description="Answers about Hanvitha Car Travels Vijayawada: Sedan, Ertiga, Innova, Crysta, local rentals, one-way fares, airport drop only, and direct WhatsApp enquiries."
+        title={`FAQ | ${siteConfig.brandName} Vijayawada`}
+        description="Answers about Hanvitha Car Travels in Vijayawada, Andhra Pradesh: local rentals, one-way cab fares, Gannavaram airport drop only & direct enquiries."
         path="/faq"
         structuredData={faqSchema}
       />

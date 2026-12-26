@@ -114,6 +114,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/book" className="hover:text-white transition">
+                  Enquire Online
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="hover:text-white transition">
                   About Us
                 </Link>

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FLEET_CATEGORIES, SEDAN_MODELS } from '../data/pricing';
 import { FleetVehicleCard } from '../components/FleetVehicleCard';
@@ -5,23 +6,26 @@ import { LocalPackagesGrid, OneWayPricingTable } from '../components/PricingTabl
 import { SEOHead } from '../components/SEOHead';
 import { DualCallButtons, WhatsAppButton } from '../components/WhatsAppAction';
 import { buildVehicleWhatsAppMessage } from '../utils/whatsapp';
+import { buildVehiclesGraph } from '../utils/seoSchema';
 
 export function VehiclesPage() {
   const navigate = useNavigate();
+  const vehiclesSchema = useMemo(() => buildVehiclesGraph(), []);
 
   return (
     <>
       <SEOHead
-        title="Vehicles & Pricing | Hanvitha Car Travels Vijayawada"
-        description="Compare Sedan (Swift Dzire, Hyundai Aura, Toyota Etios), Ertiga, Innova, and Innova Crysta rentals from Hanvitha Car Travels Vijayawada with exact one-way and local rental fares."
+        title="Rental Cars & Fleet | Hanvitha Car Travels Vijayawada"
+        description="Compare Sedan (Swift Dzire, Hyundai Aura, Toyota Etios), Ertiga, Innova & Innova Crysta rentals in Vijayawada, Andhra Pradesh with fixed fares."
         path="/vehicles"
+        structuredData={vehiclesSchema}
       />
 
       <section className="bg-[#073B80] py-12 text-white lg:py-16">
         <div className="container-page">
           <p className="text-xs font-semibold text-[#F5B400]">Four Vehicle Categories</p>
           <h1 className="mt-2 text-[30px] font-bold text-white sm:text-[40px]">
-            Our Vehicles &amp; Pricing
+            Rental Vehicles &amp; Pricing in Vijayawada
           </h1>
           <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-blue-100">
             Sedan (Swift Dzire, Hyundai Aura, Toyota Etios), Ertiga, Innova, and Innova Crysta
@@ -65,7 +69,10 @@ export function VehiclesPage() {
                     <img
                       src={model.image}
                       alt={model.imageAlt}
+                      width={1200}
+                      height={896}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -88,13 +95,15 @@ export function VehiclesPage() {
 
           <div id="vehicles-one-way" className="space-y-4 scroll-mt-24">
             <h2 className="text-2xl font-bold text-[#073B80]">
-              Outstation One-Way Fares from Vijayawada
+              Outstation One-Way Car Rental Fares from Vijayawada
             </h2>
             <OneWayPricingTable />
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-[#073B80]">Local Rental Packages</h2>
+            <h2 className="text-2xl font-bold text-[#073B80]">
+              Local Car Rentals in Vijayawada
+            </h2>
             <LocalPackagesGrid />
           </div>
 

@@ -112,11 +112,15 @@ export function Header() {
           <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = item.to ? pathname === item.to : false;
+              const href = item.to ?? `/#${item.sectionId}`;
               return (
-                <button
+                <a
                   key={item.label}
-                  type="button"
-                  onClick={() => handleNavClick(item)}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item);
+                  }}
                   className={`px-3 py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                     isActive
                       ? 'border-[#0755A4] text-[#073B80]'
@@ -124,7 +128,7 @@ export function Header() {
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -175,14 +179,17 @@ export function Header() {
         >
           <nav aria-label="Mobile navigation" className="container-page flex flex-col gap-1 py-4">
             {NAV_ITEMS.map((item) => (
-              <button
+              <a
                 key={item.label}
-                type="button"
-                onClick={() => handleNavClick(item)}
+                href={item.to ?? `/#${item.sectionId}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(item);
+                }}
                 className="flex min-h-[44px] w-full items-center rounded-xl px-4 text-left text-[15px] font-medium text-[#172B4D] hover:bg-[#F5F8FC] hover:text-[#073B80] cursor-pointer"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
             <Link
               to="/about"

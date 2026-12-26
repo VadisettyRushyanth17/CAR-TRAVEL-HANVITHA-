@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CheckCircle2, MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { isValidIndianPhone } from '../utils/format';
 import { buildContactWhatsAppMessage } from '../utils/whatsapp';
 import { DualCallButtons, DualWhatsAppButtons } from '../components/WhatsAppAction';
 import { SEOHead } from '../components/SEOHead';
+import { buildContactGraph } from '../utils/seoSchema';
 
 export function ContactPage() {
+  const contactSchema = useMemo(() => buildContactGraph(), []);
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
   const [service, setService] = useState('Local Rental Package');
@@ -44,9 +46,10 @@ export function ContactPage() {
   return (
     <>
       <SEOHead
-        title="Contact | Hanvitha Car Travels Vijayawada"
-        description="Call or WhatsApp Hanvitha Car Travels in Vijayawada on 8919587083 or 8332996729 for local rentals, one-way fares, round trips, airport transfers, and function cars."
+        title="Contact Us | Hanvitha Car Travels Vijayawada, AP"
+        description="Call or WhatsApp Hanvitha Car Travels in Vijayawada, Andhra Pradesh on 8919587083 or 8332996729 for cab availability, fares & wedding cars."
         path="/contact"
+        structuredData={contactSchema}
       />
 
       <section className="bg-[#073B80] py-12 text-white lg:py-16">

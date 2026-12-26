@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   ArrowRight,
   CarFront,
@@ -27,21 +28,14 @@ import {
   WhatsAppButton,
 } from '../components/WhatsAppAction';
 import { buildGeneralWhatsAppMessage, buildVehicleWhatsAppMessage } from '../utils/whatsapp';
+import { buildHomeGraph } from '../utils/seoSchema';
 
 export function HomePage() {
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const homeSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'AutoRental',
-    name: siteConfig.brandName,
-    description:
-      'Hanvitha Car Travels offers local car rentals, outstation one-way trips, round-trip travel, airport transfers, and marriage function car packages from Vijayawada.',
-    areaServed: ['Vijayawada', 'Guntur', 'Gannavaram', 'Andhra Pradesh', 'Telangana', 'Chennai'],
-    telephone: [siteConfig.contacts[0].e164, siteConfig.contacts[1].e164],
-  };
+  const homeSchema = useMemo(() => buildHomeGraph(), []);
 
   const FIVE_SERVICES = [
     {
@@ -55,7 +49,7 @@ export function HomePage() {
       cta: 'View Local Prices',
       accent: 'text-[#0755A4] bg-white/90 border border-[#0755A4]/20',
       bgImage: SERVICE_MEDIA.localCard,
-      bgAlt: 'Vijayawada Kanaka Durga Temple and Krishna River view',
+      bgAlt: 'White sedan representing local car rentals in Vijayawada near Kanaka Durga Temple and Prakasam Barrage',
       btnClass: 'bg-[#0755A4] text-white hover:bg-[#073B80]',
     },
     {
@@ -71,7 +65,7 @@ export function HomePage() {
       cta: 'View One-Way Fares',
       accent: 'text-[#073B80] bg-white/90 border border-[#073B80]/20',
       bgImage: SERVICE_MEDIA.oneWayCard,
-      bgAlt: 'Highway travel route from Vijayawada',
+      bgAlt: 'White car on a wide Andhra Pradesh highway for outstation one-way car rental trips from Vijayawada',
       btnClass: 'bg-[#073B80] text-white hover:bg-[#052c61]',
     },
     {
@@ -88,7 +82,7 @@ export function HomePage() {
       cta: 'Get Round-Trip Quote',
       accent: 'text-[#1476C8] bg-white/90 border border-[#1476C8]/25',
       bgImage: SERVICE_MEDIA.roundTripCard,
-      bgAlt: 'Scenic winding hill road for family round trips',
+      bgAlt: 'Family MPV overlooking scenic winding hills for outstation round trips from Vijayawada',
       btnClass: 'bg-[#1476C8] text-white hover:bg-[#0755A4]',
     },
     {
@@ -105,7 +99,7 @@ export function HomePage() {
       cta: 'View Airport Prices',
       accent: 'text-white bg-[#D62828]',
       bgImage: SERVICE_MEDIA.airportCard,
-      bgAlt: 'Car arriving at Gannavaram airport terminal under a clear blue sky with airplane taking off',
+      bgAlt: 'White sedan at Gannavaram airport terminal for Vijayawada airport transfers and drop service',
       btnClass: 'bg-[#D62828] text-white hover:bg-[#b51f1f]',
     },
     {
@@ -122,7 +116,7 @@ export function HomePage() {
       cta: 'Enquire for Functions',
       accent: 'text-white bg-[#168B43]',
       bgImage: SERVICE_MEDIA.marriageCard,
-      bgAlt: 'White wedding car decorated with jasmine and rose garlands at a warmly lit mandapam entrance',
+      bgAlt: 'Floral-decorated white wedding car for marriage and function car rentals in Vijayawada',
       btnClass: 'bg-[#168B43] text-white hover:bg-[#127337]',
     },
   ];
@@ -130,8 +124,8 @@ export function HomePage() {
   return (
     <>
       <SEOHead
-        title="Hanvitha Car Travels Vijayawada | Car Rentals & Travel Packages"
-        description="Hanvitha Car Travels offers local car rentals, outstation one-way trips, round-trip travel, airport transfers, and marriage function car packages from Vijayawada."
+        title="Hanvitha Car Travels | Car Travels in Vijayawada, Andhra Pradesh"
+        description="Book local car rentals in Vijayawada, outstation one-way cabs, Gannavaram airport transfers, round trips & marriage cars. Call 8919587083 / 8332996729."
         path="/"
         structuredData={homeSchema}
       />
@@ -140,7 +134,11 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-[#073B80]">
         <img
           src={SERVICE_MEDIA.hero}
-          alt="Modern white car travelling on a scenic green highway from Vijayawada"
+          alt="White rental car travelling on a scenic green highway from Vijayawada, Andhra Pradesh"
+          width={1344}
+          height={756}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -155,7 +153,7 @@ export function HomePage() {
             <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-blue-100">
               <MapPin className="h-4 w-4 text-[#F5B400] shrink-0" />
               <span>
-                {siteConfig.teluguName} · {siteConfig.brandName} · Vijayawada
+                {siteConfig.teluguName} · {siteConfig.brandName} · Vijayawada, Andhra Pradesh
               </span>
             </p>
 
@@ -201,7 +199,7 @@ export function HomePage() {
           <div className="max-w-2xl">
             <p className="text-xs font-semibold text-[#D62828]">Our Five Main Services</p>
             <h2 className="mt-1.5 text-[26px] font-bold text-[#073B80] sm:text-[34px]">
-              Complete Car Travel Services from Vijayawada
+              Car Travels in Vijayawada — Our Five Services
             </h2>
             <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#64748B]">
               Compare local packages, fixed one-way fares, airport transfers, negotiable round trips,
@@ -223,7 +221,10 @@ export function HomePage() {
                   <img
                     src={svc.bgImage}
                     alt={svc.bgAlt}
+                    width={1200}
+                    height={670}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[1.03] contrast-[1.04] saturate-[1.08] transition duration-500 group-hover:scale-105"
                   />
@@ -343,7 +344,10 @@ export function HomePage() {
                     <img
                       src={model.image}
                       alt={model.imageAlt}
+                      width={1200}
+                      height={896}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition duration-300 hover:scale-[1.03]"
                     />
@@ -374,11 +378,12 @@ export function HomePage() {
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-[#0755A4]">Fixed One-Way Tariff</p>
               <h2 className="mt-1.5 text-[26px] font-bold text-[#073B80] sm:text-[34px]">
-                Outstation One-Way Fares from Vijayawada
+                Outstation One-Way Car Rental Fares from Vijayawada
               </h2>
               <p className="mt-2 text-[15px] text-[#64748B]">
-                Compare exact one-way fares across Sedan, Ertiga, Innova, and Crysta. Select any fare
-                to send a pre-filled WhatsApp enquiry instantly.
+                Compare fixed fares for popular routes including Vijayawada to Guntur cab, Vijayawada
+                to Vizag taxi, Tirupati, Hyderabad, and Chennai across Sedan, Ertiga, Innova, and
+                Crysta. Select any fare to send a WhatsApp enquiry.
               </p>
             </div>
 
@@ -395,11 +400,11 @@ export function HomePage() {
             <div className="max-w-2xl">
               <p className="text-xs font-semibold text-[#0755A4]">City &amp; Nearby Travel</p>
               <h2 className="mt-1.5 text-[26px] font-bold text-[#073B80] sm:text-[34px]">
-                Local Rental Packages
+                Local Car Rentals in Vijayawada
               </h2>
               <p className="mt-2 text-[15px] text-[#64748B]">
-                Simple 4 Hours / 40 KM and 8 Hours / 80 KM local packages in Vijayawada for all four
-                vehicle categories.
+                Simple 4 Hours / 40 KM and 8 Hours / 80 KM local rental packages across Vijayawada,
+                Andhra Pradesh for all four vehicle categories.
               </p>
             </div>
 
@@ -414,7 +419,7 @@ export function HomePage() {
               <div className="lg:col-span-6 space-y-2">
                 <p className="text-xs font-semibold text-[#D62828]">Gannavaram Airport</p>
                 <h2 className="text-[26px] font-bold text-[#073B80] sm:text-[34px]">
-                  Airport Transfers
+                  Vijayawada Airport Transfers (Gannavaram)
                 </h2>
                 <p className="text-[15px] leading-relaxed text-[#64748B]">
                   Please review the two separate airport services carefully. The Vijayawada – Gannavaram
@@ -424,8 +429,11 @@ export function HomePage() {
               <div className="lg:col-span-6 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white aspect-[16/9] lg:aspect-[21/9]">
                 <img
                   src={SERVICE_MEDIA.airport}
-                  alt="White sedan arriving at a sunlit regional airport departure drop-off canopy"
+                  alt="White sedan arriving at Gannavaram airport departure area for Vijayawada airport drop service"
+                  width={1200}
+                  height={670}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
@@ -480,8 +488,11 @@ export function HomePage() {
             <div className="relative overflow-hidden rounded-2xl bg-[#073B80]">
               <img
                 src={SERVICE_MEDIA.wedding}
-                alt="Decorated white wedding cars with jasmine and rose garlands outside a warmly lit South Indian marriage venue"
+                alt="Decorated white wedding cars for marriage and function car rentals in Vijayawada, Andhra Pradesh"
+                width={1200}
+                height={670}
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-64 w-full object-cover sm:h-80 lg:h-96"
               />
@@ -507,7 +518,7 @@ export function HomePage() {
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5 space-y-4">
                 <h3 className="text-xl font-bold text-[#073B80]">
-                  Flexible Event Car Arrangements
+                  Marriage and Function Car Rentals
                 </h3>
                 <p className="text-sm leading-relaxed text-[#475569]">
                   Function and marriage packages are negotiable. Contact us for pricing based on your

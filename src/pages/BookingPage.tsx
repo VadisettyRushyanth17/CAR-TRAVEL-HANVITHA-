@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   MarriageFunctionEnquiryForm,
   RoundTripEnquiryForm,
@@ -10,11 +10,13 @@ import {
 } from '../components/PricingTables';
 import { DualCallButtons } from '../components/WhatsAppAction';
 import { SEOHead } from '../components/SEOHead';
+import { buildBookingGraph } from '../utils/seoSchema';
 
 type ServiceTab = 'one-way' | 'local' | 'airport' | 'round-trip' | 'functions';
 
 export function BookingPage() {
   const [tab, setTab] = useState<ServiceTab>('one-way');
+  const bookingSchema = useMemo(() => buildBookingGraph(), []);
 
   const TABS: { id: ServiceTab; label: string }[] = [
     { id: 'one-way', label: 'One-Way Trips' },
@@ -27,16 +29,17 @@ export function BookingPage() {
   return (
     <>
       <SEOHead
-        title="Enquire Now | Hanvitha Car Travels Vijayawada"
-        description="Choose your travel service, compare Sedan, Ertiga, Innova, and Crysta fares, and send a direct WhatsApp enquiry to Hanvitha Car Travels Vijayawada."
+        title="Book or Enquire | Hanvitha Car Travels Vijayawada"
+        description="Enquire on WhatsApp or call 8919587083 / 8332996729 for Vijayawada local rentals, one-way cabs, airport transfers & wedding cars. No online payment."
         path="/book"
+        structuredData={bookingSchema}
       />
 
       <section className="bg-[#073B80] py-12 text-white lg:py-16">
         <div className="container-page">
           <p className="text-xs font-semibold text-[#F5B400]">Direct Enquiry</p>
           <h1 className="mt-2 text-[30px] font-bold text-white sm:text-[40px]">
-            Enquire for Your Ride
+            Enquire for Car Rentals in Vijayawada
           </h1>
           <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-blue-100">
             No online payment or automated booking confirmation. Select your service below, review

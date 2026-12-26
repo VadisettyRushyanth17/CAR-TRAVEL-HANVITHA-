@@ -68,6 +68,9 @@ export function OneWayPricingTable() {
       {/* Desktop & Tablet Table */}
       <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white">
         <table className="w-full text-left text-sm">
+          <caption className="sr-only">
+            Outstation one-way car rental fares from Vijayawada including Vijayawada to Guntur cab, Vijayawada to Vizag taxi, Tirupati, Hyderabad, and Chennai across Sedan, Ertiga, Innova, and Crysta.
+          </caption>
           <thead>
             <tr className="bg-[#073B80] text-white">
               <th className="px-5 py-3.5 font-semibold">Route (One-Way Fare)</th>
@@ -133,7 +136,7 @@ export function OneWayPricingTable() {
           <div key={route.id} className="rounded-xl border border-[#E2E8F0] bg-white p-4">
             <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
               <div>
-                <h4 className="text-[15px] font-bold text-[#073B80]">{route.route}</h4>
+                <h3 className="text-[15px] font-bold text-[#073B80]">{route.route}</h3>
                 <span className="text-[11px] font-medium text-[#64748B]">One-way fare · Tap price to enquire</span>
               </div>
               <WhatsAppButton
@@ -209,6 +212,9 @@ export function LocalPackagesGrid() {
 
               <div className="mt-4 overflow-hidden rounded-xl border border-[#E2E8F0]">
                 <table className="w-full text-left text-sm">
+                  <caption className="sr-only">
+                    Local car rentals in Vijayawada {pkg.title} package fares by vehicle type.
+                  </caption>
                   <thead className="bg-[#F5F8FC] text-xs font-semibold text-[#073B80]">
                     <tr>
                       <th className="px-4 py-2.5">Vehicle</th>
@@ -305,6 +311,9 @@ export function AirportTransfersGrid() {
 
             <div className="mt-4 overflow-hidden rounded-xl border border-[#E2E8F0]">
               <table className="w-full text-left text-sm">
+                <caption className="sr-only">
+                  {pkg.title} ({pkg.serviceLabel}) taxi fares by vehicle type.
+                </caption>
                 <thead className="bg-[#F5F8FC] text-xs font-semibold text-[#073B80]">
                   <tr>
                     <th className="px-4 py-2.5">Vehicle</th>

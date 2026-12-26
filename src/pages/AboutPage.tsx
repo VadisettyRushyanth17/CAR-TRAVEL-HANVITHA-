@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CarFront, Clock, HeartHandshake, MapPin, Plane, Repeat2, Route } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
@@ -5,6 +6,7 @@ import { FLEET_CATEGORIES, SERVICE_MEDIA } from '../data/pricing';
 import { SEOHead } from '../components/SEOHead';
 import { DualCallButtons, DualWhatsAppButtons } from '../components/WhatsAppAction';
 import { buildGeneralWhatsAppMessage } from '../utils/whatsapp';
+import { buildAboutGraph } from '../utils/seoSchema';
 
 const OFFERED_SERVICES = [
   {
@@ -35,12 +37,15 @@ const OFFERED_SERVICES = [
 ];
 
 export function AboutPage() {
+  const aboutSchema = useMemo(() => buildAboutGraph(), []);
+
   return (
     <>
       <SEOHead
-        title="About Us | Hanvitha Car Travels Vijayawada"
-        description="Hanvitha Car Travels provides local rentals, outstation one-way trips, round-trip travel, airport transfers, and marriage function car packages from Vijayawada."
+        title="About Hanvitha Car Travels | Vijayawada, Andhra Pradesh"
+        description="Learn about Hanvitha Car Travels in Vijayawada, Andhra Pradesh—direct phone & WhatsApp car rentals with Sedan, Ertiga, Innova & Innova Crysta."
         path="/about"
+        structuredData={aboutSchema}
       />
 
       <section className="bg-[#073B80] py-12 text-white lg:py-16">
@@ -82,7 +87,11 @@ export function AboutPage() {
           <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white aspect-[4/3]">
             <img
               src={SERVICE_MEDIA.aboutInterior}
-              alt="Clean comfortable car interior for family and outstation travel"
+              alt="Clean air-conditioned car interior for local and outstation travel in Vijayawada, Andhra Pradesh"
+              width={1200}
+              height={900}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
@@ -140,7 +149,10 @@ export function AboutPage() {
                   <img
                     src={f.image}
                     alt={f.imageAlt}
+                    width={1200}
+                    height={896}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />

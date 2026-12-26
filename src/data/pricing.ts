@@ -1,16 +1,16 @@
-import sedanImg from '../assets/images/hanvitha_sedan_1798216403342.jpg';
-import auraImg from '../assets/images/hanvitha_aura_1798218606815.jpg';
-import toyotaSedanImg from '../assets/images/hanvitha_toyota_sedan_1798218605647.jpg';
-import ertigaImg from '../assets/images/hanvitha_ertiga_1798216401615.jpg';
-import innovaImg from '../assets/images/hanvitha_innova_1798216403239.jpg';
-import crystaImg from '../assets/images/hanvitha_crysta_1798216404644.jpg';
-import weddingImg from '../assets/images/hanvitha_wedding_car_1798216401493.jpg';
-import airportImg from '../assets/images/hanvitha_airport_drop_1798216405642.jpg';
-import pkgLocalImg from '../assets/images/pkg_local_rentals_1798218828068.jpg';
-import pkgOneWayImg from '../assets/images/pkg_one_way_1798218829262.jpg';
-import pkgRoundTripImg from '../assets/images/pkg_round_trips_1798218828664.jpg';
-import pkgAirportImg from '../assets/images/pkg_airport_transfers_1798218829242.jpg';
-import pkgMarriageImg from '../assets/images/pkg_marriage_functions_1798218830130.jpg';
+import sedanImg from '../assets/images/hanvitha_sedan_1798216403342.webp';
+import auraImg from '../assets/images/hanvitha_aura_1798218606815.webp';
+import toyotaSedanImg from '../assets/images/hanvitha_toyota_sedan_1798218605647.webp';
+import ertigaImg from '../assets/images/hanvitha_ertiga_1798216401615.webp';
+import innovaImg from '../assets/images/hanvitha_innova_1798216403239.webp';
+import crystaImg from '../assets/images/hanvitha_crysta_1798216404644.webp';
+import weddingImg from '../assets/images/hanvitha_wedding_car_1798216401493.webp';
+import airportImg from '../assets/images/hanvitha_airport_drop_1798216405642.webp';
+import pkgLocalImg from '../assets/images/pkg_local_rentals_1798218828068.webp';
+import pkgOneWayImg from '../assets/images/pkg_one_way_1798218829262.webp';
+import pkgRoundTripImg from '../assets/images/pkg_round_trips_1798218828664.webp';
+import pkgAirportImg from '../assets/images/pkg_airport_transfers_1798218829242.webp';
+import pkgMarriageImg from '../assets/images/pkg_marriage_functions_1798218830130.webp';
 
 /**
  * SINGLE SOURCE OF TRUTH for Hanvitha Car Travels pricing, vehicles, and service imagery.
@@ -70,19 +70,19 @@ export const SEDAN_MODELS: FleetModelOption[] = [
     name: 'Swift Dzire',
     shortLabel: 'Dzire',
     image: sedanImg,
-    imageAlt: 'White Maruti Swift Dzire sedan available with Hanvitha Car Travels Vijayawada',
+    imageAlt: 'White Maruti Swift Dzire sedan for local and outstation car rentals in Vijayawada, Andhra Pradesh',
   },
   {
     name: 'Hyundai Aura',
     shortLabel: 'Aura',
     image: auraImg,
-    imageAlt: 'Pearl white Hyundai Aura sedan available with Hanvitha Car Travels Vijayawada',
+    imageAlt: 'Pearl white Hyundai Aura sedan for Vijayawada airport drops and one-way cab trips',
   },
   {
     name: 'Toyota Etios Sedan',
     shortLabel: 'Toyota',
     image: toyotaSedanImg,
-    imageAlt: 'Silver-white Toyota Etios sedan available with Hanvitha Car Travels Vijayawada',
+    imageAlt: 'Silver-white Toyota Etios sedan available with Hanvitha Car Travels in Vijayawada',
   },
 ];
 
@@ -92,7 +92,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     name: 'Sedan',
     shortName: 'Sedan',
     image: sedanImg,
-    imageAlt: 'White Swift Dzire Sedan car available for local rentals, airport drops, and outstation travel from Vijayawada',
+    imageAlt: 'White Swift Dzire Sedan car rental for local travel, Vijayawada airport transfers, and one-way trips',
     capacityLabel: 'Swift Dzire · Hyundai Aura · Toyota Etios Sedan',
     description:
       'Choose from Swift Dzire, Hyundai Aura, or Toyota Etios Sedan—economical and comfortable for city travel, airport drops, and highway one-way trips.',
@@ -110,7 +110,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     name: 'Ertiga',
     shortName: 'Ertiga',
     image: ertigaImg,
-    imageAlt: 'Silver-white Ertiga family MUV available for rental from Hanvitha Car Travels Vijayawada',
+    imageAlt: 'Silver-white Maruti Ertiga family MUV for outstation car rentals from Vijayawada, Andhra Pradesh',
     capacityLabel: 'Spacious family MUV (confirm seating on call)',
     description:
       'Practical three-row family vehicle suited for group outstation journeys, temple visits, weddings, and airport transfers with luggage.',
@@ -127,7 +127,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     name: 'Innova',
     shortName: 'Innova',
     image: innovaImg,
-    imageAlt: 'Silver Innova touring MPV parked at a scenic highway overlook',
+    imageAlt: 'Silver Toyota Innova MPV for Vijayawada to Vizag, Tirupati, and Hyderabad taxi trips',
     capacityLabel: 'Long-distance family MPV (confirm seating on call)',
     description:
       'Dependable, roomy touring MPV preferred by families and groups for comfortable long-distance Andhra Pradesh and Telangana travel.',
@@ -144,7 +144,7 @@ export const FLEET_CATEGORIES: FleetCategory[] = [
     name: 'Innova Crysta',
     shortName: 'Crysta',
     image: crystaImg,
-    imageAlt: 'Pearl white Innova Crysta executive touring MPV on a sunlit driveway',
+    imageAlt: 'Pearl white Toyota Innova Crysta premium MPV for marriage, function, and outstation rentals in Vijayawada',
     capacityLabel: 'Premium touring MPV (confirm seating on call)',
     description:
       'Our most refined touring option with extra legroom and quiet highway ride quality—ideal for VIP guests, weddings, and long journeys.',

@@ -78,7 +78,10 @@ export const siteConfig = {
   },
 
   enquiryApiEndpoint: '',
+  // Set your final custom domain here OR via VITE_SITE_URL in your deployment environment (no trailing slash).
   siteUrl: '',
+  ogImagePath: '/images/og-hanvitha.jpg',
+  ogImageAlt: 'Hanvitha Car Travels Vijayawada highway car rental service',
 
   serviceRegions: [
     'Vijayawada',

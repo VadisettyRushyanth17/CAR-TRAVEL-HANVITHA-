@@ -28,7 +28,10 @@ export function FleetVehicleCard({ fleet, onViewPricing }: FleetVehicleCardProps
         <img
           src={activeImage}
           alt={activeAlt}
+          width={1200}
+          height={896}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
         />
