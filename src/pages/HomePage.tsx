@@ -137,7 +137,7 @@ export function HomePage() {
           alt="White rental car travelling on a scenic green highway from Vijayawada, Andhra Pradesh"
           width={1344}
           height={756}
-          fetchPriority="high"
+          {...({ fetchpriority: 'high' } as Record<string, string>)}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
